@@ -318,7 +318,7 @@ export const CustomersView: React.FC<CustomersViewProps> = ({
                   <div className="col-span-2 sm:col-span-1">
                     <div className="text-xs text-slate-500">Last Order</div>
                     <div className="mt-1 font-mono text-base font-semibold text-slate-900 tabular-nums whitespace-nowrap">
-                      {activeCustomer.lastOrderDate || 'None'}
+                      {activeCustomer.lastOrderDate ? formatDateForCalendar(activeCustomer.lastOrderDate) : 'None'}
                     </div>
                     <div className="text-xs text-slate-500">Auto-synced</div>
                   </div>

@@ -168,7 +168,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
     ].map(csvCell).join(',');
     const rows = filteredTx.map((t) => [
       csvCell(t.id),
-      csvCell(t.dateISO),
+      csvCell(formatDateForCalendar(t.dateISO)),
       csvCell(t.type),
       csvCell(t.productName || ''),
       csvCell(t.quantity),

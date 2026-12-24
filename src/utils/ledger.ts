@@ -21,17 +21,35 @@ export function getTodayISO(now: Date = new Date()): string {
 export function formatDateForCalendar(dateISO: string): string {
   if (!dateISO) return dateISO;
   try {
-    let calendar: 'gregory' | 'ethiopic' = 'gregory';
+    let useEthiopianCalendar = false;
     if (typeof localStorage !== 'undefined') {
       const raw = localStorage.getItem('daybook_store_state_v1');
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed?.settings?.calendarType === 'ethiopian') calendar = 'ethiopic';
+        useEthiopianCalendar = parsed?.settings?.calendarType === 'ethiopian';
       }
     }
+
+    // dateISO is deliberately kept Gregorian in storage for reliable sorting,
+    // filtering, reports and Google Sheets sync. Only its display is converted.
     const date = new Date(`${dateISO.slice(0, 10)}T12:00:00`);
     if (Number.isNaN(date.getTime())) return dateISO;
-    return new Intl.DateTimeFormat(`en-u-ca-${calendar}`, {
+
+    if (useEthiopianCalendar) {
+      // Intl's Ethiopic calendar implementation performs the actual calendar
+      // conversion, including the 13th month and leap-year rules. Use Latin
+      // digits and month names (Meskerem, Tikimt, Hidar, ...).
+      const parts = new Intl.DateTimeFormat('en-u-ca-ethiopic-nu-latn', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      }).formatToParts(date);
+      const part = (type: Intl.DateTimeFormatPartTypes) =>
+        parts.find((item) => item.type === type)?.value || '';
+      return `${part('day')} ${part('month')} ${part('year')}`.trim();
+    }
+
+    return new Intl.DateTimeFormat('en-GB-u-ca-gregory', {
       day: '2-digit', month: 'short', year: 'numeric',
     }).format(date);
   } catch {
@@ -468,7 +486,7 @@ export function getDailySeries(transactions: Transaction[]): DailySeriesPoint[] 
     if (tx.voidedAt || tx.type === 'opening_balance') continue;
     const existing = map.get(tx.dateISO) || {
       dateISO: tx.dateISO,
-      label: tx.dateISO.slice(5), // MM-DD
+      label: formatDateForCalendar(tx.dateISO),
       sales: 0,
       creditSales: 0,
       expenses: 0,
