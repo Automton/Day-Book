@@ -1,5 +1,4 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "daybook",
   "compatibility_date": "2026-12-24",
   "assets": {

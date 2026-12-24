@@ -1,25 +1,27 @@
 # DayBook — Cloudflare Workers deployment
 
-This project is a Vite application. A production Worker must serve the compiled `dist/` directory, not the source `index.html` or `/src/main.tsx` entry point.
+This is a Vite + React single-page application. Cloudflare Workers must publish the generated `dist/` folder, not the repository source files.
 
-## Worker configuration
+## Workers Builds settings
 
-The root `wrangler.jsonc` configures static assets from `./dist` and enables SPA fallback for client-side routes.
+Use these settings for the GitHub-connected Worker:
 
-In Cloudflare Workers Builds (GitHub-connected Worker), configure:
+- Production branch: `main`
+- Root directory: `/` (the folder containing this `package.json` and `wrangler.jsonc`)
+- Build command: leave blank
+- Deploy command: `npm run deploy`
 
-- Root directory: `/` (repository root, where `package.json` and `wrangler.jsonc` are located)
-- Build command: `npm run build`
-- Deploy command: `npx wrangler deploy`
-- Build output directory: not used by the Workers deploy command; Wrangler reads `assets.directory` from `wrangler.jsonc`
+The `deploy` script deliberately runs the Vite production build, checks that every local JavaScript/CSS/image reference in `dist/index.html` exists in `dist/`, and only then runs Wrangler. This prevents a deployment from silently publishing an incomplete output folder.
 
-Make sure the production branch is the branch containing this `wrangler.jsonc` file. Do not set the Worker to upload the repository root as static assets.
+If your Workers Builds interface requires a Build command, set it to `npm run build`; keep the Deploy command as `npm run deploy`. The build will run twice, but the second run is safe and the verification still happens immediately before deployment.
+
+Do not set the static assets directory to the repository root. `wrangler.jsonc` points Wrangler to `./dist` and enables SPA fallback for application routes. Cloudflare's static-assets routing serves matching generated assets directly; SPA fallback is for paths that do not match an asset. See the [Cloudflare Static Assets documentation](https://developers.cloudflare.com/workers/static-assets/).
 
 ## Verify after deployment
 
-1. Open the Worker URL and refresh.
-2. In Chrome DevTools → Network, filter by `JS`.
-3. The main module should load from a generated path under `/assets/` with a JavaScript MIME type, not from `/src/main.tsx`.
-4. If an asset still returns HTML, inspect the failed request URL and check that the deployed build includes that exact file under `dist/`.
+1. Open the Worker URL in a private/incognito window or hard-refresh it.
+2. Open Chrome DevTools → Network and reload.
+3. The main JavaScript request should be under `/assets/` and have a JavaScript content type.
+4. If it still receives HTML, check the failed request's exact URL and the latest Workers Build log. A missing file in `dist/` is now caught before Wrangler deploys.
 
-Do not delete previous working deployments until the new Worker has been tested.
+Keep the previous working deployment available until the new one has been tested.
