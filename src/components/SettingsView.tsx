@@ -656,6 +656,28 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 ))}
               </select>
             </div>
+            <div>
+              <label htmlFor="calendar-type" className="block text-xs font-medium text-slate-700">
+                Calendar System
+              </label>
+              <select
+                id="calendar-type"
+                value={settings.calendarType === 'ethiopian' ? 'ethiopian' : 'gregorian'}
+                onChange={(e) =>
+                  onUpdateSettings({
+                    ...settings,
+                    calendarType: e.target.value as 'gregorian' | 'ethiopian',
+                  })
+                }
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-teal-700 focus:outline-none"
+              >
+                <option value="gregorian">Gregorian calendar</option>
+                <option value="ethiopian">Ethiopian calendar</option>
+              </select>
+              <p className="mt-1 text-[11px] text-slate-500">
+                Changes the date format across DayBook. Your choice is saved with this workspace.
+              </p>
+            </div>
           </div>
 
           <div className="mt-5 border-t border-slate-100 pt-4">

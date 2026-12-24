@@ -49,7 +49,6 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
   const [existingSheetInput, setExistingSheetInput] = useState(savedSpreadsheetId || '');
   const [newSheetTitle, setNewSheetTitle] = useState('DayBook Store Database');
   const [newCurrencySymbol, setNewCurrencySymbol] = useState('ETB ');
-  const [newCalendarType, setNewCalendarType] = useState<'gregorian' | 'ethiopian'>('gregorian');
   const [newAdminPassword, setNewAdminPassword] = useState('');
   const [seedStarterData, setSeedStarterData] = useState(false);
 
@@ -338,18 +337,6 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                       ))}
                     </select>
                   </div>
-                  <div className="sm:col-span-3">
-                    <label htmlFor="new-sheet-calendar" className="block text-xs font-medium text-slate-700">Calendar</label>
-                    <select
-                      id="new-sheet-calendar"
-                      value={newCalendarType}
-                      onChange={(e) => setNewCalendarType(e.target.value as 'gregorian' | 'ethiopian')}
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs text-slate-900 focus:border-teal-700 focus:outline-none"
-                    >
-                      <option value="gregorian">Gregorian calendar</option>
-                      <option value="ethiopian">Ethiopian calendar</option>
-                    </select>
-                  </div>
                 </div>
                 <div>
                   <label
@@ -392,7 +379,6 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   seedStarterData,
                   currencySymbol: chosenCurrency.symbol,
                   currencyCode: chosenCurrency.code,
-                  calendarType: newCalendarType,
                   adminPassword: newAdminPassword.trim() || undefined,
                 });
               }}

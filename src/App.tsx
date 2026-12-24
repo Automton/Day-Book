@@ -663,7 +663,7 @@ export default function App() {
             businessName: targetTitle,
             currencySymbol: options.currencySymbol || baseState.settings.currencySymbol,
             currencyCode: options.currencyCode || baseState.settings.currencyCode,
-            calendarType: options.calendarType || 'gregorian',
+            calendarType: 'gregorian',
             spreadsheetId: targetSheetId,
             spreadsheetUrl: targetUrl,
             spreadsheetTitle: targetTitle,
@@ -1670,6 +1670,7 @@ export default function App() {
             canCancelTransactions={permissions.canCancelTransactions}
             onCancelTransaction={handleCancelTransaction}
             currencySymbol={state.settings.currencySymbol}
+            calendarType={state.settings.calendarType === 'ethiopian' ? 'ethiopian' : 'gregorian'}
             permissions={permissions}
             onEmailReport={(subject, body) =>
               triggerGmailWithConfirm(
@@ -1687,6 +1688,7 @@ export default function App() {
             products={state.products}
             stockMovements={state.stockMovements}
             currencySymbol={state.settings.currencySymbol}
+            calendarType={state.settings.calendarType === 'ethiopian' ? 'ethiopian' : 'gregorian'}
             permissions={permissions}
             onSaveProduct={handleSaveProduct}
             onDeleteProduct={handleDeleteProduct}
@@ -1701,6 +1703,7 @@ export default function App() {
             customers={state.customers}
             transactions={state.transactions}
             currencySymbol={state.settings.currencySymbol}
+            calendarType={state.settings.calendarType === 'ethiopian' ? 'ethiopian' : 'gregorian'}
             permissions={permissions}
             onAddCustomer={handleAddCustomer}
             onUpdateCreditLimit={handleUpdateCreditLimit}

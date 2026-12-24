@@ -21,6 +21,7 @@ interface CustomersViewProps {
   customers: Customer[];
   transactions: Transaction[];
   currencySymbol: string;
+  calendarType: 'gregorian' | 'ethiopian';
   permissions: RolePermissions;
   onAddCustomer: (customer: Omit<Customer, 'id' | 'loyaltyPoints' | 'loyaltyTier' | 'totalSpent' | 'orderCount' | 'lastOrderDate' | 'creditBalance'> & { creditBalance?: number }) => void;
   onUpdateCreditLimit: (customerId: string, newLimit: number) => void;
@@ -32,6 +33,7 @@ export const CustomersView: React.FC<CustomersViewProps> = ({
   customers,
   transactions,
   currencySymbol,
+  calendarType,
   permissions,
   onAddCustomer,
   onUpdateCreditLimit,
@@ -476,7 +478,7 @@ export const CustomersView: React.FC<CustomersViewProps> = ({
                                   : `${tx.productName || 'Order'} (${tx.quantity || 1} units)`}
                           </div>
                           <div className="mt-0.5 text-slate-500">
-                            <span className="font-mono">{formatDateForCalendar(tx.dateISO)}</span> ·{' '}
+                            <span className="font-mono">{formatDateForCalendar(tx.dateISO, calendarType)}</span> ·{' '}
                             {tx.voidedAt ? 'Voided' : tx.type === 'opening_balance' ? 'Existing debt at registration' : tx.paymentMethod === 'credit'
                               ? 'Charged to Credit'
                               : `Paid via ${tx.bankAccountName || tx.paymentMethod}`}

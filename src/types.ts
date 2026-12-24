@@ -34,7 +34,6 @@ export interface GoogleLoginOptions {
   seedStarterData?: boolean;
   currencySymbol?: string;
   currencyCode?: string;
-  calendarType?: 'gregorian' | 'ethiopian';
   adminPassword?: string;
 }
 

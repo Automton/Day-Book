@@ -18,17 +18,13 @@ export function getTodayISO(now: Date = new Date()): string {
   return `${year}-${month}-${day}`;
 }
 
-export function formatDateForCalendar(dateISO: string): string {
+export function formatDateForCalendar(
+  dateISO: string,
+  calendarType: 'gregorian' | 'ethiopian' = 'gregorian',
+): string {
   if (!dateISO) return dateISO;
   try {
-    let calendar: 'gregory' | 'ethiopic' = 'gregory';
-    if (typeof localStorage !== 'undefined') {
-      const raw = localStorage.getItem('daybook_store_state_v1');
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed?.settings?.calendarType === 'ethiopian') calendar = 'ethiopic';
-      }
-    }
+    const calendar = calendarType === 'ethiopian' ? 'ethiopic' : 'gregory';
     const date = new Date(`${dateISO.slice(0, 10)}T12:00:00`);
     if (Number.isNaN(date.getTime())) return dateISO;
     return new Intl.DateTimeFormat(`en-u-ca-${calendar}`, {
