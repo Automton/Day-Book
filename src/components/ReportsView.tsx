@@ -19,7 +19,6 @@ interface ReportsViewProps {
   transactions: Transaction[];
   customers: Customer[];
   currencySymbol: string;
-  calendarType: 'gregorian' | 'ethiopian';
   permissions: RolePermissions;
   onEmailReport: (subject: string, bodyText: string) => void;
   canCancelTransactions: boolean;
@@ -30,7 +29,6 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
   transactions,
   customers,
   currencySymbol,
-  calendarType,
   permissions,
   onEmailReport,
   canCancelTransactions,
@@ -389,7 +387,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
             </div>
             <TrendingUp className="h-4 w-4 text-slate-400" aria-hidden="true" />
           </div>
-          <RevenueBarChart data={dailySeries} currencySymbol={currencySymbol} calendarType={calendarType} />
+          <RevenueBarChart data={dailySeries} currencySymbol={currencySymbol} />
         </section>
 
         <div className="space-y-4 lg:col-span-4">
@@ -632,7 +630,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
                   return (
                     <tr key={tx.id} className={`hover:bg-slate-50/70 ${tx.voidedAt ? 'opacity-50' : ''}`}>
                       <td className="px-5 py-3 font-mono text-slate-500 tabular-nums whitespace-nowrap">
-                        {formatDateForCalendar(tx.dateISO, calendarType)} · {formatShortTime(tx.timestamp)}
+                        {formatDateForCalendar(tx.dateISO)} · {formatShortTime(tx.timestamp)}
                       </td>
                       <td className="px-3 py-3 whitespace-nowrap">
                         <span

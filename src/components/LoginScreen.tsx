@@ -379,6 +379,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   seedStarterData,
                   currencySymbol: chosenCurrency.symbol,
                   currencyCode: chosenCurrency.code,
+                  calendarType: 'gregorian',
                   adminPassword: newAdminPassword.trim() || undefined,
                 });
               }}

@@ -5,10 +5,9 @@ import { formatCurrency, formatDateForCalendar } from '../utils/ledger';
 interface RevenueBarChartProps {
   data: DailySeriesPoint[];
   currencySymbol: string;
-  calendarType: 'gregorian' | 'ethiopian';
 }
 
-export const RevenueBarChart: React.FC<RevenueBarChartProps> = ({ data, currencySymbol, calendarType }) => {
+export const RevenueBarChart: React.FC<RevenueBarChartProps> = ({ data, currencySymbol }) => {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
   if (data.length === 0) {
@@ -96,7 +95,7 @@ export const RevenueBarChart: React.FC<RevenueBarChartProps> = ({ data, currency
 
             return (
               <g
-                key={formatDateForCalendar(point.dateISO, calendarType)}
+                key={formatDateForCalendar(point.dateISO)}
                 onMouseEnter={() => setHoveredIdx(idx)}
                 onMouseLeave={() => setHoveredIdx(null)}
                 className="cursor-pointer"
@@ -158,7 +157,7 @@ export const RevenueBarChart: React.FC<RevenueBarChartProps> = ({ data, currency
       {hoveredIdx !== null && data[hoveredIdx] && (
         <div className="mt-2 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs text-slate-700">
           <span className="font-mono font-medium text-slate-900">
-            {formatDateForCalendar(data[hoveredIdx].dateISO, calendarType)}
+            {formatDateForCalendar(data[hoveredIdx].dateISO)}
           </span>
           <div className="flex flex-wrap items-center gap-4 tabular-nums">
             <span>

@@ -663,7 +663,7 @@ export default function App() {
             businessName: targetTitle,
             currencySymbol: options.currencySymbol || baseState.settings.currencySymbol,
             currencyCode: options.currencyCode || baseState.settings.currencyCode,
-            calendarType: 'gregorian',
+            calendarType: options.calendarType || 'gregorian',
             spreadsheetId: targetSheetId,
             spreadsheetUrl: targetUrl,
             spreadsheetTitle: targetTitle,
@@ -1670,7 +1670,6 @@ export default function App() {
             canCancelTransactions={permissions.canCancelTransactions}
             onCancelTransaction={handleCancelTransaction}
             currencySymbol={state.settings.currencySymbol}
-            calendarType={state.settings.calendarType === 'ethiopian' ? 'ethiopian' : 'gregorian'}
             permissions={permissions}
             onEmailReport={(subject, body) =>
               triggerGmailWithConfirm(
@@ -1688,7 +1687,6 @@ export default function App() {
             products={state.products}
             stockMovements={state.stockMovements}
             currencySymbol={state.settings.currencySymbol}
-            calendarType={state.settings.calendarType === 'ethiopian' ? 'ethiopian' : 'gregorian'}
             permissions={permissions}
             onSaveProduct={handleSaveProduct}
             onDeleteProduct={handleDeleteProduct}
@@ -1703,7 +1701,6 @@ export default function App() {
             customers={state.customers}
             transactions={state.transactions}
             currencySymbol={state.settings.currencySymbol}
-            calendarType={state.settings.calendarType === 'ethiopian' ? 'ethiopian' : 'gregorian'}
             permissions={permissions}
             onAddCustomer={handleAddCustomer}
             onUpdateCreditLimit={handleUpdateCreditLimit}
@@ -1808,6 +1805,13 @@ export default function App() {
             onUpdateSettings={(nextSettings) => {
               const nextState = { ...state, settings: nextSettings };
               stateEditedSinceMountRef.current = true;
+              // Update the local calendar preference immediately so date labels
+              // rerender using the newly selected calendar before cloud sync finishes.
+              try {
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(nextState));
+              } catch (error) {
+                console.warn('Could not persist DayBook preferences locally.', error);
+              }
               setState(nextState);
               void syncStateToSheets(nextState, 'Preferences updated.');
             }}

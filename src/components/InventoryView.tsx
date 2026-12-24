@@ -31,7 +31,6 @@ interface InventoryViewProps {
   products: Product[];
   stockMovements: StockMovement[];
   currencySymbol: string;
-  calendarType: 'gregorian' | 'ethiopian';
   permissions: RolePermissions;
   onSaveProduct: (product: Omit<Product, 'id' | 'updatedAt'>, existingId?: string) => void;
   onDeleteProduct: (product: Product) => void;
@@ -44,7 +43,6 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   products,
   stockMovements,
   currencySymbol,
-  calendarType,
   permissions,
   onSaveProduct,
   onDeleteProduct,
@@ -481,7 +479,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                 {visibleMovements.map((mov) => (
                   <tr key={mov.id} className="hover:bg-slate-50/70">
                     <td className="px-5 py-3 font-mono text-slate-600 tabular-nums whitespace-nowrap">
-                      {formatDateForCalendar(mov.dateISO, calendarType)} · {formatShortTime(mov.timestamp)}
+                      {formatDateForCalendar(mov.dateISO)} · {formatShortTime(mov.timestamp)}
                     </td>
                     <td className="px-3 py-3 whitespace-nowrap">
                       <span
