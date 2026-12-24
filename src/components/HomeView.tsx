@@ -33,6 +33,7 @@ import {
   computeTodaySummary,
   filterHomeTransactions,
   formatCurrency,
+  formatDateForCalendar,
   formatShortTime,
   resolveCurrencyOption,
 } from '../utils/ledger';
@@ -592,7 +593,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         {/* Today's Ledger Header */}
         <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3 text-xs text-slate-500">
           <span>
-            Current Day Ledger · <strong className="font-mono text-slate-800">{todayISO}</strong>
+            Current Day Ledger · <strong className="font-mono text-slate-800">{formatDateForCalendar(todayISO)}</strong>
           </span>
           <span className="tabular-nums">
             Showing {visibleTransactions.length}{' '}
@@ -604,7 +605,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         {visibleTransactions.length === 0 ? (
           <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
             <p className="text-sm font-medium text-slate-700">
-              No {activeFilter === 'all' ? 'actions' : activeFilter === 'sale' ? 'sales' : activeFilter} recorded today ({todayISO}).
+              No {activeFilter === 'all' ? 'actions' : activeFilter === 'sale' ? 'sales' : activeFilter} recorded today ({formatDateForCalendar(todayISO)}).
             </p>
             <p className="mt-1 text-xs text-slate-500">
               Past transactions are archived under Reports. Tap + above to log today&apos;s entries.

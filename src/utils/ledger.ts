@@ -23,7 +23,17 @@ export function formatDateForCalendar(dateISO: string): string {
   try {
     let useEthiopianCalendar = false;
     if (typeof localStorage !== 'undefined') {
-      const raw = localStorage.getItem('daybook_store_state_v1');
+      const baseKey = 'daybook_store_state_v1';
+      // The global preference is authoritative for display formatting.
+      // Older builds could update the global cache while leaving the active
+      // spreadsheet cache unchanged; preferring that stale sheet cache made
+      // the selector say Ethiopian while dates stayed Gregorian.
+      const globalRaw = localStorage.getItem(baseKey);
+      const activeSheetId = localStorage.getItem('daybook_active_sheet_id_v1');
+      const sheetRaw = activeSheetId
+        ? localStorage.getItem(`${baseKey}_${activeSheetId}`)
+        : null;
+      const raw = globalRaw || sheetRaw;
       if (raw) {
         const parsed = JSON.parse(raw);
         useEthiopianCalendar = parsed?.settings?.calendarType === 'ethiopian';

@@ -1808,7 +1808,14 @@ export default function App() {
               // Update the local calendar preference immediately so date labels
               // rerender using the newly selected calendar before cloud sync finishes.
               try {
-                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(nextState));
+                const serializedSettingsState = JSON.stringify(nextState);
+                localStorage.setItem(LOCAL_STORAGE_KEY, serializedSettingsState);
+                // Keep the active-sheet cache in step with display preferences
+                // so reloads and calendar formatting cannot read an old value.
+                const activeSheetId = localStorage.getItem(ACTIVE_SHEET_ID_KEY);
+                if (activeSheetId) {
+                  localStorage.setItem(`${LOCAL_STORAGE_KEY}_${activeSheetId}`, serializedSettingsState);
+                }
               } catch (error) {
                 console.warn('Could not persist DayBook preferences locally.', error);
               }

@@ -147,10 +147,10 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
 
   const periodLabel =
     mode === 'day'
-      ? `Day: ${selectedDay}`
+      ? `Day: ${formatDateForCalendar(selectedDay)}`
       : mode === 'month'
-      ? `Month: ${selectedMonth}`
-      : `${rangeStart || 'Start'} to ${rangeEnd || 'End'}`;
+      ? `Month: ${formatDateForCalendar(`${selectedMonth}-01`)}`
+      : `${rangeStart ? formatDateForCalendar(rangeStart) : 'Start'} to ${rangeEnd ? formatDateForCalendar(rangeEnd) : 'End'}`;
 
   const handleExportCSV = () => {
     // Prevent spreadsheet-formula injection from customer/product/notes fields.
@@ -260,6 +260,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
                 onChange={(e) => setSelectedDay(e.target.value)}
                 className="rounded-lg border border-slate-300 px-3 py-1.5 font-mono text-xs text-slate-900 focus:border-teal-700 focus:outline-none"
               />
+              <span className="text-xs text-slate-500">{formatDateForCalendar(selectedDay)}</span>
               <button
                 type="button"
                 onClick={() => setSelectedDay(todayISO)}
@@ -282,6 +283,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
                 onChange={(e) => setSelectedMonth(e.target.value)}
                 className="rounded-lg border border-slate-300 px-3 py-1.5 font-mono text-xs text-slate-900 focus:border-teal-700 focus:outline-none"
               />
+              <span className="text-xs text-slate-500">{formatDateForCalendar(`${selectedMonth}-01`)}</span>
             </div>
           )}
 
@@ -302,6 +304,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
                 onChange={(e) => setRangeEnd(e.target.value)}
                 className="rounded-lg border border-slate-300 px-2.5 py-1.5 font-mono text-xs text-slate-900 focus:border-teal-700 focus:outline-none"
               />
+              <span className="w-full text-xs text-slate-500">{rangeStart ? formatDateForCalendar(rangeStart) : 'Start'} to {rangeEnd ? formatDateForCalendar(rangeEnd) : 'End'}</span>
             </div>
           )}
         </div>
