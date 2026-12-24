@@ -602,8 +602,8 @@ export default function App() {
     setAuthError(null);
     setIsAuthenticating(true);
     try {
-      if (options.mode === 'new' && (options.adminPassword || '').trim().length < 8) {
-        throw new Error('Create an admin password of at least 8 characters before creating a new sheet.');
+      if (options.mode === 'new' && (options.adminPassword || '').trim().length < 4) {
+        throw new Error('Create an admin password of at least 4 characters before creating a new sheet.');
       }
       const result = await signInWithGoogleWorkspace();
       if (!result) return;
@@ -663,6 +663,7 @@ export default function App() {
             businessName: targetTitle,
             currencySymbol: options.currencySymbol || baseState.settings.currencySymbol,
             currencyCode: options.currencyCode || baseState.settings.currencyCode,
+            calendarType: options.calendarType || 'gregorian',
             spreadsheetId: targetSheetId,
             spreadsheetUrl: targetUrl,
             spreadsheetTitle: targetTitle,
@@ -761,8 +762,8 @@ export default function App() {
       const hasActiveAdmin = resolvedUsers.some((u) => u.active && u.role === 'admin');
 
       if (!hasActiveAdmin) {
-        if ((options.adminPassword || '').trim().length < 8) {
-          throw new Error('This spreadsheet has no active DayBook administrator yet. Set an initial admin password (at least 8 characters) before connecting.');
+        if ((options.adminPassword || '').trim().length < 4) {
+          throw new Error('This spreadsheet has no active DayBook administrator yet. Set an initial admin password (at least 4 characters) before connecting.');
         }
         const secureAdminHash = await hashPasscodeSecure(options.adminPassword || '');
         matchedUser = {
@@ -782,7 +783,7 @@ export default function App() {
         // Do not silently provision arbitrary Google accounts as store employees.
         // The administrator must add the account in Settings first.
         throw new Error(`The Google account ${email} is not registered for this store. Ask the store administrator to add it in Settings first.`);
-      } else if (!matchedUser.passcodeHash && matchedUser.role === 'admin' && (options.adminPassword || '').trim().length >= 8) {
+      } else if (!matchedUser.passcodeHash && matchedUser.role === 'admin' && (options.adminPassword || '').trim().length >= 4) {
         const secureAdminHash = await hashPasscodeSecure(options.adminPassword || '');
         matchedUser = { ...matchedUser, passcodeHash: secureAdminHash };
         resolvedUsers = resolvedUsers.map((u) => u.id === matchedUser!.id ? matchedUser! : u);

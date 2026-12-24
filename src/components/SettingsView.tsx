@@ -143,8 +143,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   const handleAddUserSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!userEmail.trim() || !userName.trim()) return;
-    if (userPasscode.trim().length < 8) {
-      setUserFormError('Every DayBook user needs a password of at least 8 characters.');
+    if (userPasscode.trim().length < 4) {
+      setUserFormError('Every DayBook user needs a password of at least 4 characters.');
       return;
     }
     setUserFormError('');
@@ -364,10 +364,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <input
             type="password"
             required
-            minLength={8}
+            minLength={4}
             value={userPasscode}
             onChange={(e) => setUserPasscode(e.target.value)}
-            placeholder="Password (8+ characters)"
+            placeholder="Password (4+ characters)"
             aria-label="New user password"
             className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-teal-700 focus:outline-none"
           />
@@ -421,7 +421,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                         <input
                           type="password"
                           required
-                          minLength={8}
+                          minLength={4}
                           value={passwordDraft}
                           onChange={(e) => setPasswordDraft(e.target.value)}
                           placeholder="New password"

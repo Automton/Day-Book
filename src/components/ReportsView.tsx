@@ -11,6 +11,7 @@ import {
   getTopSellingProducts,
   getTodayISO,
   type ReportPeriodMode,
+  formatDateForCalendar,
 } from '../utils/ledger';
 import { RevenueBarChart } from './Charts';
 
@@ -629,7 +630,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
                   return (
                     <tr key={tx.id} className={`hover:bg-slate-50/70 ${tx.voidedAt ? 'opacity-50' : ''}`}>
                       <td className="px-5 py-3 font-mono text-slate-500 tabular-nums whitespace-nowrap">
-                        {tx.dateISO} · {formatShortTime(tx.timestamp)}
+                        {formatDateForCalendar(tx.dateISO)} · {formatShortTime(tx.timestamp)}
                       </td>
                       <td className="px-3 py-3 whitespace-nowrap">
                         <span

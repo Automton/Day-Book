@@ -18,6 +18,27 @@ export function getTodayISO(now: Date = new Date()): string {
   return `${year}-${month}-${day}`;
 }
 
+export function formatDateForCalendar(dateISO: string): string {
+  if (!dateISO) return dateISO;
+  try {
+    let calendar: 'gregory' | 'ethiopic' = 'gregory';
+    if (typeof localStorage !== 'undefined') {
+      const raw = localStorage.getItem('daybook_store_state_v1');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed?.settings?.calendarType === 'ethiopian') calendar = 'ethiopic';
+      }
+    }
+    const date = new Date(`${dateISO.slice(0, 10)}T12:00:00`);
+    if (Number.isNaN(date.getTime())) return dateISO;
+    return new Intl.DateTimeFormat(`en-u-ca-${calendar}`, {
+      day: '2-digit', month: 'short', year: 'numeric',
+    }).format(date);
+  } catch {
+    return dateISO;
+  }
+}
+
 export function getCurrentMonthISO(now: Date = new Date()): string {
   const year = now.getFullYear();
   const month = String(now.getMonth() + 1).padStart(2, '0');
@@ -632,7 +653,7 @@ export function hashPasscode(raw: string): string {
  */
 export async function hashPasscodeSecure(raw: string): Promise<string> {
   const input = raw.trim();
-  if (input.length < 8) throw new Error('Passwords must contain at least 8 characters.');
+  if (input.length < 4) throw new Error('Passwords must contain at least 4 characters.');
   if (!globalThis.crypto?.subtle) throw new Error('Secure password hashing is unavailable in this browser. Use HTTPS or localhost.');
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(input), 'PBKDF2', false, ['deriveBits']);

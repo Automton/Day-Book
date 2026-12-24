@@ -13,6 +13,7 @@ import {
   formatCurrency,
   getCustomerMonthlyTrends,
   getTopSellingProducts,
+  formatDateForCalendar,
 } from '../utils/ledger';
 import { CustomerTrendChart } from './Charts';
 
@@ -475,7 +476,7 @@ export const CustomersView: React.FC<CustomersViewProps> = ({
                                   : `${tx.productName || 'Order'} (${tx.quantity || 1} units)`}
                           </div>
                           <div className="mt-0.5 text-slate-500">
-                            <span className="font-mono">{tx.dateISO}</span> ·{' '}
+                            <span className="font-mono">{formatDateForCalendar(tx.dateISO)}</span> ·{' '}
                             {tx.voidedAt ? 'Voided' : tx.type === 'opening_balance' ? 'Existing debt at registration' : tx.paymentMethod === 'credit'
                               ? 'Charged to Credit'
                               : `Paid via ${tx.bankAccountName || tx.paymentMethod}`}

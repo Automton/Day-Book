@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { DailySeriesPoint, ProductConcentrationSlice } from '../utils/ledger';
-import { formatCurrency } from '../utils/ledger';
+import { formatCurrency, formatDateForCalendar } from '../utils/ledger';
 
 interface RevenueBarChartProps {
   data: DailySeriesPoint[];
@@ -95,7 +95,7 @@ export const RevenueBarChart: React.FC<RevenueBarChartProps> = ({ data, currency
 
             return (
               <g
-                key={point.dateISO}
+                key={formatDateForCalendar(point.dateISO)}
                 onMouseEnter={() => setHoveredIdx(idx)}
                 onMouseLeave={() => setHoveredIdx(null)}
                 className="cursor-pointer"
@@ -157,7 +157,7 @@ export const RevenueBarChart: React.FC<RevenueBarChartProps> = ({ data, currency
       {hoveredIdx !== null && data[hoveredIdx] && (
         <div className="mt-2 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs text-slate-700">
           <span className="font-mono font-medium text-slate-900">
-            {data[hoveredIdx].dateISO}
+            {formatDateForCalendar(data[hoveredIdx].dateISO)}
           </span>
           <div className="flex flex-wrap items-center gap-4 tabular-nums">
             <span>

@@ -576,6 +576,7 @@ export async function pushStateToSheets(
     ['businessName', state.settings.businessName],
     ['currencySymbol', state.settings.currencySymbol],
     ['currencyCode', state.settings.currencyCode],
+    ['calendarType', state.settings.calendarType || 'gregorian'],
     ['autoSyncIntervalSec', String(state.settings.autoSyncIntervalSec)],
     ['defaultLowStockThreshold', String(state.settings.defaultLowStockThreshold)],
     ['notifications', JSON.stringify(state.settings.notifications)],
@@ -846,6 +847,7 @@ export async function pullStateFromSheets(
     businessName: settingsEntries.get('businessName') || fallbackSettings.businessName,
     currencySymbol: settingsEntries.get('currencySymbol') || fallbackSettings.currencySymbol,
     currencyCode: settingsEntries.get('currencyCode') || fallbackSettings.currencyCode,
+    calendarType: (settingsEntries.get('calendarType') === 'ethiopian' ? 'ethiopian' : 'gregorian'),
     autoSyncIntervalSec:
       Number(settingsEntries.get('autoSyncIntervalSec')) || fallbackSettings.autoSyncIntervalSec,
     defaultLowStockThreshold:

@@ -34,6 +34,7 @@ export interface GoogleLoginOptions {
   seedStarterData?: boolean;
   currencySymbol?: string;
   currencyCode?: string;
+  calendarType?: 'gregorian' | 'ethiopian';
   adminPassword?: string;
 }
 
@@ -140,6 +141,7 @@ export interface StoreSettings {
   businessName: string;
   currencySymbol: string;
   currencyCode: string;
+  calendarType?: 'gregorian' | 'ethiopian';
   autoSyncIntervalSec: number;
   defaultLowStockThreshold: number;
   spreadsheetId: string;

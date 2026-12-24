@@ -23,6 +23,7 @@ import {
   getProductConcentration,
   getStockStatus,
   getTodayISO,
+  formatDateForCalendar,
 } from '../utils/ledger';
 import { ConcentrationPieChart } from './Charts';
 
@@ -478,7 +479,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                 {visibleMovements.map((mov) => (
                   <tr key={mov.id} className="hover:bg-slate-50/70">
                     <td className="px-5 py-3 font-mono text-slate-600 tabular-nums whitespace-nowrap">
-                      {mov.dateISO} · {formatShortTime(mov.timestamp)}
+                      {formatDateForCalendar(mov.dateISO)} · {formatShortTime(mov.timestamp)}
                     </td>
                     <td className="px-3 py-3 whitespace-nowrap">
                       <span

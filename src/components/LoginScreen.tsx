@@ -49,6 +49,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
   const [existingSheetInput, setExistingSheetInput] = useState(savedSpreadsheetId || '');
   const [newSheetTitle, setNewSheetTitle] = useState('DayBook Store Database');
   const [newCurrencySymbol, setNewCurrencySymbol] = useState('ETB ');
+  const [newCalendarType, setNewCalendarType] = useState<'gregorian' | 'ethiopian'>('gregorian');
   const [newAdminPassword, setNewAdminPassword] = useState('');
   const [seedStarterData, setSeedStarterData] = useState(false);
 
@@ -287,7 +288,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   <input
                     id="existing-admin-password"
                     type="password"
-                    minLength={8}
+                    minLength={4}
                     value={newAdminPassword}
                     onChange={(e) => setNewAdminPassword(e.target.value)}
                     placeholder="Optional unless initializing an empty sheet"
@@ -337,22 +338,34 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                       ))}
                     </select>
                   </div>
+                  <div className="sm:col-span-3">
+                    <label htmlFor="new-sheet-calendar" className="block text-xs font-medium text-slate-700">Calendar</label>
+                    <select
+                      id="new-sheet-calendar"
+                      value={newCalendarType}
+                      onChange={(e) => setNewCalendarType(e.target.value as 'gregorian' | 'ethiopian')}
+                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs text-slate-900 focus:border-teal-700 focus:outline-none"
+                    >
+                      <option value="gregorian">Gregorian calendar</option>
+                      <option value="ethiopian">Ethiopian calendar</option>
+                    </select>
+                  </div>
                 </div>
                 <div>
                   <label
                     htmlFor="new-sheet-password"
                     className="block text-xs font-medium text-slate-700"
                   >
-                    Create Admin Unlock Password (required, 8+ characters)
+                    Create Admin Unlock Password (required, 4+ characters)
                   </label>
                   <input
                     id="new-sheet-password"
                     type="password"
-                    minLength={8}
+                    minLength={4}
                     required={sheetMode === 'new'}
                     value={newAdminPassword}
                     onChange={(e) => setNewAdminPassword(e.target.value)}
-                    placeholder="At least 8 characters"
+                    placeholder="At least 4 characters"
                     className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-teal-700 focus:outline-none"
                   />
                 </div>
@@ -379,10 +392,11 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   seedStarterData,
                   currencySymbol: chosenCurrency.symbol,
                   currencyCode: chosenCurrency.code,
+                  calendarType: newCalendarType,
                   adminPassword: newAdminPassword.trim() || undefined,
                 });
               }}
-              disabled={isAuthenticating || (sheetMode === 'new' && newAdminPassword.trim().length < 8)}
+              disabled={isAuthenticating || (sheetMode === 'new' && newAdminPassword.trim().length < 4)}
               className="gsi-material-button"
             >
               <div className="gsi-material-button-state" />
